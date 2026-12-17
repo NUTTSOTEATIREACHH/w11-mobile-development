@@ -19,7 +19,11 @@ class _GroceryScreenState extends State<GroceryScreen> {
   void onCreateGrocery() {
     // TODO Task 1.3 : open the GroceryForm in a modal bottom sheet
     showModalBottomSheet(context: context, isScrollControlled: true, builder: (BuildContext context,) {
-      return GroceryForm();
+      return GroceryForm(onCreated: (p0) {
+        setState(() {
+          widget.groceryService.addGrocery(p0);
+        });
+      },);
     });
 
     // TODO Part 3 : get the created grocery,
